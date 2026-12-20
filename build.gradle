@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'me.itsskeptical'
-version = '1.1.5-petfix'
+version = '1.1.6'
 
 repositories {
     mavenLocal()

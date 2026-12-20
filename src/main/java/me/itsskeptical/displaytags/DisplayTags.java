@@ -90,7 +90,8 @@ public final class DisplayTags extends JavaPlugin {
         updateChecker.getLatestVersion((latest) -> {
             if (latest == null) return;
 
-            if (latest.equals(version) || latest.equals(baseVersion)) {
+            String latestBase = latest.split("-")[0];
+            if (compareVersions(baseVersion, latestBase) >= 0) {
                 MessageHelper.success(sender, "This server is using the latest version of DisplayTags (v{latest}).".replace("{latest}", baseVersion));
             } else {
                 List<String> text = new ArrayList<>();
@@ -101,6 +102,30 @@ public final class DisplayTags extends JavaPlugin {
                 text.forEach((line) -> MessageHelper.warning(sender, line));
             }
         });
+    }
+
+    private static int compareVersions(String current, String latest) {
+        String[] currentParts = current.split("\\.");
+        String[] latestParts = latest.split("\\.");
+        int length = Math.max(currentParts.length, latestParts.length);
+        for (int i = 0; i < length; i++) {
+            int currentPart = parseVersionPart(i < currentParts.length ? currentParts[i] : "0");
+            int latestPart = parseVersionPart(i < latestParts.length ? latestParts[i] : "0");
+            if (currentPart != latestPart) {
+                return Integer.compare(currentPart, latestPart);
+            }
+        }
+        return 0;
+    }
+
+    private static int parseVersionPart(String part) {
+        int value = 0;
+        for (int i = 0; i < part.length(); i++) {
+            char c = part.charAt(i);
+            if (!Character.isDigit(c)) break;
+            value = value * 10 + (c - '0');
+        }
+        return value;
     }
 
     public boolean reloadPlugin() {
