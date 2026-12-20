@@ -29,6 +29,7 @@ public class ConfigCommand extends Subcommand {
         boolean hideSelf = config.shouldHideSelf();
         int updateInterval = config.getUpdateInterval();
         int visibilityDistance = config.getVisibilityDistance();
+        boolean fixPetNametags = config.isFixPetNametags();
         List<String> lines = config.getLines();
         boolean textShadow = config.hasTextShadow();
         boolean seeThrough = config.isSeeThrough();
@@ -47,6 +48,7 @@ public class ConfigCommand extends Subcommand {
         messages.add("  <white>Show Self <dark_gray>→ " + booleanToString(!hideSelf));
         messages.add("  <white>Update Interval <dark_gray>→ <gray>" + updateInterval + " ticks");
         messages.add("  <white>Visibility Distance <dark_gray>→ <gray>" + visibilityDistance + " blocks");
+        messages.add("  <white>Fix Pet Nametags <dark_gray>→ " + booleanToString(fixPetNametags));
         messages.add("<dark_gray>• <white>Display");
         messages.add("  <white>Lines <dark_gray>→ <hover:show_text:'{lines}'><gray><u>Hover".replace("{lines}", String.join("\n", lines)));
         messages.add("  <white>Text Shadow <dark_gray>→ " + booleanToString(textShadow));

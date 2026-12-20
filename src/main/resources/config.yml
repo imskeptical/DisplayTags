@@ -24,6 +24,13 @@ nametags:
   # Example: 32 = players can see nametags from up to 32 blocks away.
   visibility-distance: 32
 
+  # Tamed animals (wolf, cat, parrot, etc.) inherit their owner's scoreboard team
+  # in vanilla Minecraft. Since DisplayTags hides player name tags with a team
+  # whose name tag visibility is NEVER, pets would otherwise inherit that rule and
+  # lose their own name tags. When enabled, DisplayTags removes the owner metadata
+  # from the pet packets sent to clients so pets keep their vanilla name tags.
+  fix-pet-nametags: true
+
   # Nametag Text Display Properties
   display:
     # The lines of text shown on the nametag, top to bottom.
