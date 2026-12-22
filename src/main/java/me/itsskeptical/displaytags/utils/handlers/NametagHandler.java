@@ -32,6 +32,10 @@ public class NametagHandler {
     }
 
     public static void hide(Player target, Player viewer) {
+        // The local player's own vanilla name tag is not rendered to themselves and
+        // the custom TextDisplay still handles show-self. Never put the viewer into a
+        // NEVER team on their own client.
+        if (target.getUniqueId().equals(viewer.getUniqueId())) return;
         if (DependencyHelper.isTABEnabled() && TabAPI.getInstance().getNameTagManager() != null) return;
         String name = getTeamName(target);
         WrapperPlayServerTeams.ScoreBoardTeamInfo teamInfo = new WrapperPlayServerTeams.ScoreBoardTeamInfo(
@@ -53,6 +57,7 @@ public class NametagHandler {
     }
 
     public static void show(Player target, Player viewer) {
+        if (target.getUniqueId().equals(viewer.getUniqueId())) return;
         if (DependencyHelper.isTABEnabled() && TabAPI.getInstance().getNameTagManager() != null) return;
         String name = getTeamName(target);
         WrapperPlayServerTeams packet = new WrapperPlayServerTeams(

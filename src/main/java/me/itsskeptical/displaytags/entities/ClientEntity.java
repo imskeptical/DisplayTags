@@ -70,9 +70,20 @@ public class ClientEntity {
     }
 
     public void mount(Entity entity, Player viewer) {
+        // SetPassengers replaces the whole passenger list on the client. Preserve the
+        // target's real passengers (GSit seats, other plugins' passengers, ...) and
+        // append our client-side TextDisplay instead of overwriting the list.
+        List<Entity> passengers = entity.getPassengers();
+        int[] passengerIds = new int[passengers.size() + 1];
+        int index = 0;
+        for (Entity passenger : passengers) {
+            passengerIds[index++] = passenger.getEntityId();
+        }
+        passengerIds[index] = this.entityId;
+
         WrapperPlayServerSetPassengers packet = new WrapperPlayServerSetPassengers(
                 entity.getEntityId(),
-                new int[] { this.entityId }
+                passengerIds
         );
         this.sendPacket(packet, viewer);
     }
