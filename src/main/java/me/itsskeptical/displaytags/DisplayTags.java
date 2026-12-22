@@ -48,13 +48,11 @@ public final class DisplayTags extends JavaPlugin {
 
         // Tamed pets inherit their owner's scoreboard team; keep their vanilla
         // name tags visible while player name tags are hidden by DisplayTags.
-        this.petNametagListener = new PetNametagListener(this);
+        this.petNametagListener = new PetNametagListener();
         pluginManager.registerEvents(this.petNametagListener, this);
         this.petNametagListener.register();
         this.petNametagListener.refresh();
-        if (config().getNametagConfig().isFixPetNametags()) {
-            getLogger().info("Pet nametag fix enabled.");
-        }
+        getLogger().info("Pet nametag fix enabled.");
 
         registerCommands();
 

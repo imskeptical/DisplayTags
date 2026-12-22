@@ -15,7 +15,6 @@ public class NametagConfig {
     private boolean showSelf;
     private int updateInterval;
     private int visibilityDistance;
-    private boolean fixPetNametags;
     private List<String> lines;
     private boolean textShadow;
     private boolean seeThrough;
@@ -37,7 +36,6 @@ public class NametagConfig {
         this.showSelf = config.getBoolean("nametags.show-self", true);
         this.updateInterval = config.getInt("nametags.update-interval", 1);
         this.visibilityDistance = config.getInt("nametags.visibility-distance", 64);
-        this.fixPetNametags = config.getBoolean("nametags.fix-pet-nametags", true);
         this.lines = config.getStringList("nametags.display.lines");
         this.textShadow = config.getBoolean("nametags.display.text-shadow", false);
         this.seeThrough = config.getBoolean("nametags.display.see-through", false);
@@ -61,10 +59,6 @@ public class NametagConfig {
 
     public int getVisibilityDistance() {
         return visibilityDistance;
-    }
-
-    public boolean isFixPetNametags() {
-        return fixPetNametags;
     }
 
     public List<String> getLines() {

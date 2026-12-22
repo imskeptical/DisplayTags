@@ -12,7 +12,6 @@ import com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
-import me.itsskeptical.displaytags.DisplayTags;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.AbstractHorse;
@@ -43,13 +42,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class PetNametagListener implements PacketListener, Listener {
     private static final double RESEND_RANGE_SQUARED = 64.0 * 64.0;
 
-    private final DisplayTags plugin;
     private final Set<Integer> ownerTeamPets = ConcurrentHashMap.newKeySet();
     private PacketListenerCommon packetListener;
-
-    public PetNametagListener(DisplayTags plugin) {
-        this.plugin = plugin;
-    }
 
     public void register() {
         for (World world : Bukkit.getWorlds()) {
@@ -75,8 +69,6 @@ public class PetNametagListener implements PacketListener, Listener {
      * that were already tracked by clients before this plugin (re)loaded.
      */
     public void refresh() {
-        if (!isEnabled()) return;
-
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
                 if (!ownerTeamPets.contains(entity.getEntityId())) continue;
@@ -120,7 +112,6 @@ public class PetNametagListener implements PacketListener, Listener {
 
     @Override
     public void onPacketSend(PacketSendEvent event) {
-        if (!isEnabled()) return;
         if (event.getPacketType() != PacketType.Play.Server.ENTITY_METADATA) return;
 
         WrapperPlayServerEntityMetadata packet = new WrapperPlayServerEntityMetadata(event);
@@ -155,7 +146,4 @@ public class PetNametagListener implements PacketListener, Listener {
         return filtered;
     }
 
-    private boolean isEnabled() {
-        return plugin.config().getNametagConfig().isFixPetNametags();
-    }
 }
